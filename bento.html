@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海洋商務學院 | College of Maritime Commerce, NKUST</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts: Noto Sans TC 與 Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 載入 Font Awesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        display: ['"Space Grotesk"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: {
+                            950: '#040812',
+                            900: '#060D1A',
+                            800: '#0B162C',
+                            700: '#112240',
+                        },
+                        electric: '#38BDF8',
+                        tealGlow: '#2DD4BF',
+                        champagne: '#F59E0B',
+                        slateLight: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 基礎設定與平滑字體 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #060D1A;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* 極細科技網格背景 */
+        .bg-grid-pattern {
+            background-size: 56px 56px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        }
+
+        /* 淺色區塊極細點陣紋理 */
+        .bg-dot-light {
+            background-image: radial-gradient(rgba(11, 22, 44, 0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* 懸浮玻璃擬態 (Glassmorphism) */
+        .glass-pill {
+            background: rgba(11, 22, 44, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Bento 卡片發光 Hover 效果 */
+        .bento-dark {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .bento-dark:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 20px 45px -12px rgba(56, 189, 248, 0.18);
+        }
+
+        .bento-light {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .bento-light:hover {
+            transform: translateY(-4px);
+            border-color: rgba(11, 22, 44, 0.25);
+            box-shadow: 0 24px 48px -15px rgba(6, 13, 26, 0.12);
+        }
+
+        /* 柔和浮動動畫 */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes floatSlowAlt {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(8px); }
+        }
+        .animate-float { animation: floatSlow 6s ease-in-out infinite; }
+        .animate-float-alt { animation: floatSlowAlt 7.5s ease-in-out infinite; }
+
+        /* 滾動條美化 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #060D1A; }
+        ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38BDF8; }
+    </style>
+</head>
+<body class="antialiased selection:bg-electric/30 selection:text-white">
+
+    <!-- 1. 懸浮膠囊式頂部導覽列 (Floating Pill Navbar) -->
+    <div class="fixed top-4 sm:top-6 inset-x-0 z-50 px-4 sm:px-6 flex justify-center pointer-events-none">
+        <header class="glass-pill pointer-events-auto w-full max-w-5xl rounded-full px-4 sm:px-6 h-16 flex items-center justify-between transition-all duration-300">
+            <!-- 左側 Logo -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-electric to-tealGlow p-[1.5px] shadow-[0_0_20px_rgba(56,189,248,0.35)]">
+                    <div class="w-full h-full rounded-full bg-midnight-900 flex items-center justify-center">
+                        <!-- 簡約羅盤/波浪幾何 SVG -->
+                        <svg class="w-5 h-5 text-electric group-hover:rotate-45 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9" class="opacity-40"></circle>
+                            <polygon points="12,5 15,12 12,19 9,12" fill="currentColor" stroke="none"></polygon>
+                        </svg>
+                    </div>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-bold text-sm sm:text-base tracking-wide text-white">海洋商務學院</span>
+                    <span class="font-display text-[10px] tracking-[0.18em] text-electric/90 uppercase mt-0.5">NKUST • CFMAR</span>
+                </div>
+            </a>
+
+            <!-- 中間/右側 電腦版精簡選單 -->
+            <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                <a href="#hero" class="px-3.5 py-2 rounded-full text-xs lg:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-colors">關於學院</a>
+                <a href="#bento" class="px-3.5 py-2 rounded-full text-xs lg:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-colors">產學亮點</a>
+                <a href="#departments" class="px-3.5 py-2 rounded-full text-xs lg:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-colors">系所矩陣</a>
+                <a href="#news" class="px-3.5 py-2 rounded-full text-xs lg:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-colors">動態消息</a>
+                
+                <div class="w-px h-4 bg-white/15 mx-1.5"></div>
+                
+                <button id="langBtnDesktop" class="px-3.5 py-1.5 rounded-full font-display text-xs font-semibold tracking-wider border border-white/20 text-white hover:border-electric hover:text-electric hover:bg-electric/10 transition-all flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tealGlow"></span>
+                    EN
+                </button>
+            </nav>
+
+            <!-- 手機版按鈕 -->
+            <div class="flex md:hidden items-center gap-2">
+                <button id="langBtnMobile" class="px-2.5 py-1 rounded-full font-display text-[11px] font-semibold border border-white/20 text-white">
+                    EN
+                </button>
+                <button id="mobileMenuOpen" aria-label="開啟選單" class="w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-bars-staggered text-lg"></i>
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <!-- 手機版全螢幕深色玻璃選單 -->
+    <div id="mobileOverlayMenu" class="fixed inset-0 z-50 bg-midnight-950/95 backdrop-blur-2xl hidden flex-col justify-between p-6 md:hidden transition-opacity duration-300">
+        <div class="flex items-center justify-between pt-2">
+            <span class="font-display text-sm tracking-[0.2em] text-electric uppercase">Navigation</span>
+            <button id="mobileMenuClose" aria-label="關閉選單" class="w-11 h-11 rounded-full border border-white/15 text-white flex items-center justify-center hover:bg-white/10">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <nav class="flex flex-col gap-5 my-auto">
+            <a href="#hero" class="mobile-nav-link group flex items-baseline gap-4 border-b border-white/10 pb-4">
+                <span class="font-display text-sm text-electric">01</span>
+                <span class="text-3xl font-bold text-white group-hover:text-electric transition-colors">關於學院</span>
+            </a>
+            <a href="#bento" class="mobile-nav-link group flex items-baseline gap-4 border-b border-white/10 pb-4">
+                <span class="font-display text-sm text-electric">02</span>
+                <span class="text-3xl font-bold text-white group-hover:text-electric transition-colors">產學亮點</span>
+            </a>
+            <a href="#departments" class="mobile-nav-link group flex items-baseline gap-4 border-b border-white/10 pb-4">
+                <span class="font-display text-sm text-electric">03</span>
+                <span class="text-3xl font-bold text-white group-hover:text-electric transition-colors">系所矩陣</span>
+            </a>
+            <a href="#news" class="mobile-nav-link group flex items-baseline gap-4 border-b border-white/10 pb-4">
+                <span class="font-display text-sm text-electric">04</span>
+                <span class="text-3xl font-bold text-white group-hover:text-electric transition-colors">動態消息</span>
+            </a>
+        </nav>
+
+        <div class="text-xs text-slate-400 font-display tracking-wider">
+            College of Maritime Commerce, NKUST
+        </div>
+    </div>
+
+    <!-- 2. 主視覺區 (Hero Section) -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-20 lg:pt-32 lg:pb-28 bg-midnight-900 bg-grid-pattern overflow-hidden">
+        <!-- 柔和發光球體 (Radial-gradient orbs) -->
+        <div class="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] sm:w-[600px] sm:h-[600px] rounded-full bg-electric/15 blur-[120px]"></div>
+        <div class="pointer-events-none absolute top-1/3 -right-32 w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] rounded-full bg-tealGlow/15 blur-[130px]"></div>
+        <div class="pointer-events-none absolute bottom-0 left-1/3 w-[320px] h-[320px] rounded-full bg-champagne/10 blur-[110px]"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- 左側：超大號排版標題與 CTA -->
+                <div class="lg:col-span-7 space-y-7">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card text-xs font-medium text-sky-200">
+                        <span class="w-2 h-2 rounded-full bg-tealGlow animate-pulse"></span>
+                        國立高雄科技大學 • 智慧航運 × 永續經貿
+                    </div>
+
+                    <div>
+                        <p class="font-display text-xs sm:text-sm font-semibold tracking-[0.28em] text-electric uppercase mb-3">
+                            Shaping The Future Of Maritime Commerce
+                        </p>
+                        <h1 class="text-4xl sm:text-6xl xl:text-[68px] font-black tracking-tight leading-[1.12] text-white">
+                            航向全球<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric via-tealGlow to-white">海洋商務新紀元</span>
+                        </h1>
+                    </div>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed font-light">
+                        結合港都地利與數位科技，跨越航運管理、全球供應鏈、海洋休閒與產業法政，培育引領亞太藍色經濟的新世代決策領袖。
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <a href="#departments" class="group px-7 py-3.5 rounded-full bg-gradient-to-r from-electric to-tealGlow text-midnight-950 font-bold text-sm sm:text-base shadow-[0_0_30px_rgba(56,189,248,0.35)] hover:shadow-[0_0_45px_rgba(45,212,191,0.5)] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            探索系所矩陣
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#news" class="px-7 py-3.5 rounded-full border border-white/25 hover:border-white/60 text-white font-semibold text-sm sm:text-base hover:bg-white/5 transition-all flex items-center justify-center gap-2">
+                            最新動態
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右側：漂浮毛玻璃視覺組件 (無外部圖片依賴) -->
+                <div class="lg:col-span-5 relative h-[320px] sm:h-[380px] flex items-center justify-center">
+                    <!-- 中心抽象航海雷達/經緯線圓環 SVG -->
+                    <svg class="w-72 h-72 sm:w-88 sm:h-88 text-white/10" viewBox="0 0 300 300" fill="none">
+                        <circle cx="150" cy="150" r="135" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/>
+                        <circle cx="150" cy="150" r="95" stroke="url(#gradHero)" stroke-width="1.5" stroke-opacity="0.5"/>
+                        <circle cx="150" cy="150" r="55" stroke="currentColor" stroke-width="1"/>
+                        <ellipse cx="150" cy="150" rx="135" ry="48" stroke="currentColor" stroke-width="0.8" transform="rotate(-22 150 150)"/>
+                        <ellipse cx="150" cy="150" rx="135" ry="48" stroke="currentColor" stroke-width="0.8" transform="rotate(32 150 150)"/>
+                        <defs>
+                            <linearGradient id="gradHero" x1="0" y1="0" x2="300" y2="300">
+                                <stop offset="0%" stop-color="#38BDF8"/>
+                                <stop offset="100%" stop-color="#2DD4BF"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <!-- 漂浮小卡 1 -->
+                    <div class="glass-card animate-float absolute top-4 left-0 sm:left-4 rounded-2xl p-4 flex items-center gap-3.5 max-w-[230px]">
+                        <div class="w-10 h-10 rounded-xl bg-electric/15 text-electric flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-globe text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-lg text-white leading-none">100+</div>
+                            <div class="text-[11px] text-slate-300 mt-1">全球產學合作夥伴</div>
+                        </div>
+                    </div>
+
+                    <!-- 漂浮小卡 2 -->
+                    <div class="glass-card animate-float-alt absolute top-1/2 -translate-y-1/2 right-0 sm:right-2 rounded-2xl p-4 flex items-center gap-3.5 max-w-[240px]">
+                        <div class="w-10 h-10 rounded-xl bg-tealGlow/15 text-tealGlow flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-layer-group text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-white">雙聯學位 × 海外交換</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">歐、亞、美跨國鏈結</div>
+                        </div>
+                    </div>
+
+                    <!-- 漂浮小卡 3 -->
+                    <div class="glass-card animate-float absolute bottom-4 left-6 sm:left-12 rounded-2xl px-4 py-3 flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-champagne shadow-[0_0_12px_#F59E0B]"></span>
+                        <span class="text-xs font-medium text-white tracking-wide">港灣經濟與智慧物流研究中心</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 學院亮點 Bento Grid 便當盒排版 (Core Highlights) -->
+    <section id="bento" class="py-20 sm:py-28 bg-midnight-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 區塊標頭 -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+                <div>
+                    <p class="font-display text-xs tracking-[0.25em] text-electric uppercase font-semibold mb-2">Core Highlights</p>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">學院核心優勢與亮點</h2>
+                </div>
+                <p class="text-slate-400 text-sm sm:text-base max-w-md leading-relaxed">
+                    以高強度產學鏈結與數位轉型為核心，打造兼具理論深度與全球實戰力的海洋商務生態系。
+                </p>
+            </div>
+
+            <!-- Bento Grid: 電腦 4 欄不對稱錯落、平板 2 欄、手機 1 欄 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+                
+                <!-- 特色大卡 (佔 2 欄): 跨領域海事 × 智慧商務 -->
+                <div class="bento-dark md:col-span-2 lg:col-span-2 lg:row-span-2 relative rounded-3xl p-7 sm:p-9 bg-gradient-to-br from-midnight-800 via-midnight-900 to-midnight-950 border border-white/10 overflow-hidden flex flex-col justify-between min-h-[320px]">
+                    <!-- CSS 幾何波浪裝飾 -->
+                    <svg class="absolute bottom-0 right-0 w-full h-44 opacity-25 pointer-events-none" viewBox="0 0 600 180" fill="none" preserveAspectRatio="none">
+                        <path d="M0 120 C120 40, 240 160, 360 90 C480 20, 540 110, 600 70 L600 180 L0 180 Z" fill="url(#waveGrad)"/>
+                        <path d="M0 140 C150 90, 270 175, 420 110 C510 70, 560 125, 600 100" stroke="#38BDF8" stroke-width="2" fill="none"/>
+                        <defs>
+                            <linearGradient id="waveGrad" x1="0" y1="0" x2="600" y2="180">
+                                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+                                <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.02"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <div class="relative z-10">
+                        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-display font-semibold tracking-wider uppercase bg-electric/15 text-electric border border-electric/30 mb-5">
+                            Cross-Disciplinary
+                        </span>
+                        <h3 class="text-2xl sm:text-4xl font-black text-white leading-tight mb-4">
+                            跨領域海事<br>× 智慧商務創新
+                        </h3>
+                        <p class="text-slate-300 text-sm sm:text-base max-w-md leading-relaxed">
+                            打破傳統系所界線，將 AI 數據分析、區塊鏈貿易、物聯網智慧港埠與海事法規深度融合，培養具備跨域解決問題能力的產業先鋒。
+                        </p>
+                    </div>
+
+                    <div class="relative z-10 flex flex-wrap gap-2 mt-8">
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">#智慧航運</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">#冷鏈供應鏈</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">#港灣自動化</span>
+                    </div>
+                </div>
+
+                <!-- 核心數據卡 (亮色高對比卡): 100+ 國際合作夥伴 -->
+                <div class="bento-light md:col-span-1 lg:col-span-2 rounded-3xl p-7 sm:p-8 bg-slateLight text-midnight-900 border border-white/80 flex flex-col justify-between min-h-[180px]">
+                    <div class="flex items-start justify-between">
+                        <span class="font-display text-xs font-bold tracking-widest uppercase text-slate-500">Global Network</span>
+                        <div class="w-10 h-10 rounded-full bg-midnight-900 text-electric flex items-center justify-center">
+                            <i class="fa-solid fa-earth-asia"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                        <div class="font-display text-5xl sm:text-6xl font-bold tracking-tight text-midnight-900 leading-none">
+                            100<span class="text-electric">+</span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-600 sm:text-right max-w-[200px]">
+                            國際產學與航運企業合作夥伴，打造無縫接軌的實習舞台
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 小卡 1: 雙聯學位/海外交換 -->
+                <div class="bento-dark rounded-3xl p-6 sm:p-7 glass-card flex flex-col justify-between min-h-[190px]">
+                    <div class="w-11 h-11 rounded-2xl bg-tealGlow/15 text-tealGlow flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-plane-departure text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="font-display text-2xl font-bold text-white mb-1">40+ 姊妹校</div>
+                        <h4 class="font-bold text-sm text-tealGlow mb-1.5">雙聯學位與海外交換</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">與日本、荷蘭、韓國及新加坡等頂尖海事學府合作交流。</p>
+                    </div>
+                </div>
+
+                <!-- 小卡 2: 歷年就業與國考表現 -->
+                <div class="bento-dark rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-midnight-800 to-midnight-900 border border-white/10 flex flex-col justify-between min-h-[190px]">
+                    <div class="w-11 h-11 rounded-2xl bg-champagne/15 text-champagne flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-award text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="font-display text-2xl font-bold text-white mb-1">95.4%</div>
+                        <h4 class="font-bold text-sm text-champagne mb-1.5">歷年就業與國考表現</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">畢業生廣受國內外指標航商、港務公司與物流集團延攬。</p>
+                    </div>
+                </div>
+
+                <!-- 橫向特色卡: ESG 永續港灣研究 -->
+                <div class="bento-dark md:col-span-2 lg:col-span-4 rounded-3xl p-7 sm:p-8 bg-gradient-to-r from-[#0A2538] via-[#0B1F33] to-midnight-900 border border-tealGlow/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="flex items-start sm:items-center gap-5">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-tealGlow/25 to-electric/20 border border-tealGlow/30 text-tealGlow flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-leaf text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="font-display text-xs font-bold tracking-widest text-tealGlow uppercase">ESG Research Hub</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">ESG 永續港灣與綠色航運研究</h3>
+                            <p class="text-slate-300 text-sm mt-1 max-w-2xl leading-relaxed">
+                                積極回應 IMO 2050 淨零排放目標，聚焦替代燃料、碳權治理與離岸風電海洋產業政策。
+                            </p>
+                        </div>
+                    </div>
+                    <a href="#news" class="shrink-0 px-5 py-2.5 rounded-full border border-tealGlow/40 text-tealGlow hover:bg-tealGlow hover:text-midnight-950 font-semibold text-sm transition-all flex items-center gap-2">
+                        查看研究成果 <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 系所與學程矩陣 (Departments Showcase) - 俐落冷灰白高對比區塊 -->
+    <section id="departments" class="py-20 sm:py-28 bg-slateLight bg-dot-light text-midnight-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-14">
+                <div>
+                    <p class="font-display text-xs tracking-[0.25em] text-blue-600 uppercase font-bold mb-2">Departments Matrix</p>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-midnight-900 tracking-tight">系所與學程矩陣</h2>
+                </div>
+
+                <!-- 學制篩選按鈕 -->
+                <div class="flex flex-wrap gap-2" id="deptFilters">
+                    <button data-filter="all" class="dept-btn active px-5 py-2 rounded-full text-sm font-bold bg-midnight-900 text-white transition-all shadow-sm">
+                        全部學制
+                    </button>
+                    <button data-filter="undergrad" class="dept-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-midnight-900 transition-all">
+                        學士班
+                    </button>
+                    <button data-filter="grad" class="dept-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-midnight-900 transition-all">
+                        碩博士與專班
+                    </button>
+                </div>
+            </div>
+
+            <!-- 卡片容器 (由 JS 動態渲染) -->
+            <div id="deptGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- JavaScript 插入卡片 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 最新消息與活動 (Editorial List 極簡雜誌風) -->
+    <section id="news" class="py-20 sm:py-28 bg-midnight-900 relative overflow-hidden">
+        <div class="pointer-events-none absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-electric/10 blur-[140px]"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <p class="font-display text-xs tracking-[0.25em] text-electric uppercase font-semibold mb-2">News & Events</p>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">最新消息與活動</h2>
+                </div>
+
+                <!-- 分類篩選按鈕 -->
+                <div class="flex flex-wrap gap-2" id="newsFilters">
+                    <button data-category="all" class="news-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-electric text-midnight-950 transition-all">
+                        全部
+                    </button>
+                    <button data-category="announcement" class="news-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-slate-300 border border-white/10 hover:border-electric/50 transition-all">
+                        學院公告
+                    </button>
+                    <button data-category="event" class="news-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-slate-300 border border-white/10 hover:border-tealGlow/50 transition-all">
+                        演講活動
+                    </button>
+                    <button data-category="honor" class="news-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-slate-300 border border-white/10 hover:border-champagne/50 transition-all">
+                        獲獎榮譽
+                    </button>
+                </div>
+            </div>
+
+            <!-- 極簡分隔線列表 -->
+            <div id="newsList" class="border-t border-white/15 divide-y divide-white/10">
+                <!-- JavaScript 動態渲染列表 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 極簡深色大氣頁尾 (Footer) -->
+    <footer class="bg-midnight-950 border-t border-white/10 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 大字體標語 -->
+            <div class="pb-14 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+                <div>
+                    <p class="font-display text-xs tracking-[0.25em] text-electric uppercase mb-3">Connect With Us</p>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+                        從高雄港出發，<br class="sm:hidden">連結世界。
+                    </h2>
+                </div>
+                <a href="mailto:cfmar@nkust.edu.tw" class="group inline-flex items-center gap-3 text-lg sm:text-2xl font-display font-medium text-slate-200 hover:text-electric transition-colors">
+                    cfmar@nkust.edu.tw
+                    <span class="w-10 h-10 rounded-full border border-white/20 group-hover:border-electric group-hover:bg-electric/10 flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    </span>
+                </a>
+            </div>
+
+            <!-- 校區與連結資訊 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 py-14">
+                <div class="sm:col-span-2 space-y-3 text-sm text-slate-400 leading-relaxed">
+                    <div class="text-white font-bold text-base mb-2">國立高雄科技大學 海洋商務學院</div>
+                    <p>College of Maritime Commerce, National Kaohsiung University of Science and Technology</p>
+                    <p class="pt-2"><i class="fa-solid fa-location-dot text-electric w-5"></i>楠梓校區：811213 高雄市楠梓區海專路 142 號</p>
+                    <p><i class="fa-solid fa-location-dot text-tealGlow w-5"></i>旗津校區：805301 高雄市旗津區中洲三路 482 號</p>
+                    <p><i class="fa-solid fa-phone text-champagne w-5"></i>(07) 361-7141 分機 23501</p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-4 tracking-wider">快速導覽</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#hero" class="hover:text-electric transition-colors">關於學院</a></li>
+                        <li><a href="#bento" class="hover:text-electric transition-colors">產學亮點</a></li>
+                        <li><a href="#departments" class="hover:text-electric transition-colors">系所矩陣</a></li>
+                        <li><a href="#news" class="hover:text-electric transition-colors">最新消息</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-4 tracking-wider">校務資源</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="https://www.nkust.edu.tw/" target="_blank" rel="noopener" class="hover:text-electric transition-colors">高科大首頁</a></li>
+                        <li><a href="#news" class="hover:text-electric transition-colors">國際交換與雙聯</a></li>
+                        <li><a href="#departments" class="hover:text-electric transition-colors">招生資訊網</a></li>
+                        <li><a href="#bento" class="hover:text-electric transition-colors">表單下載專區</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 版權列 -->
+            <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 College of Maritime Commerce, NKUST. All rights reserved.</p>
+                <p class="font-display tracking-wider">Editorial × Bento UI Redesign Concept</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 輕量提示 Toast (取代 alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden glass-pill px-5 py-3 rounded-full text-xs sm:text-sm text-white flex items-center gap-2.5 border border-electric/30">
+        <span class="w-2 h-2 rounded-full bg-electric"></span>
+        <span id="toastText">英文版介面建置中 (Demo)</span>
+    </div>
+
+    <!-- JavaScript 互動功能 -->
+    <script>
+        // 1. 系所與學程矩陣資料
+        const departments = [
+            {
+                num: '01',
+                type: 'undergrad',
+                badge: '學士班 / 碩士班',
+                name: '航運管理系',
+                en: 'Shipping & Transportation Management',
+                desc: '深耕海空運承攬、港埠營運、國際物流與海事法規，培養全球航運核心管理人才。',
+                tags: ['#航運管理', '#海事法政', '#港埠營運']
+            },
+            {
+                num: '02',
+                type: 'undergrad',
+                badge: '學士班 / 碩士班',
+                name: '供應鏈管理系',
+                en: 'Supply Chain Management',
+                desc: '結合大數據分析、冷鏈物流與智慧倉儲系統，強化跨國供應鏈數位轉型實戰力。',
+                tags: ['#供應鏈', '#智慧物流', '#數據分析']
+            },
+            {
+                num: '03',
+                type: 'undergrad',
+                badge: '學士班 / 碩士班',
+                name: '海洋休閒管理系',
+                en: 'Marine Leisure Management',
+                desc: '聚焦遊艇產業、郵輪觀光、海洋生態旅遊與水域運動經營，開創藍色經濟新商機。',
+                tags: ['#海洋休閒', '#遊艇產業', '#永續觀光']
+            },
+            {
+                num: '04',
+                type: 'grad',
+                badge: '碩士班 / 博士班',
+                name: '海洋事務與產業管理研究所',
+                en: 'Marine Affairs & Industry Management',
+                desc: '跨領域研究海洋政策、永續漁業治理、離岸風電法規與全球海洋產業策略管理。',
+                tags: ['#海洋法政', '#離岸風電', '#永續治理']
+            },
+            {
+                num: '05',
+                type: 'grad',
+                badge: '跨領域學位學程',
+                name: '智慧航運與商務學程',
+                en: 'Smart Shipping & Commerce Program',
+                desc: '導入 AI 人工智慧、物聯網與區塊鏈技術於航運減碳、自動化港務與數位貿易。',
+                tags: ['#智慧航運', '#AI應用', '#綠色減碳']
+            },
+            {
+                num: '06',
+                type: 'grad',
+                badge: '高階在職專班',
+                name: '高階主管企管專班 (EMBA)',
+                en: 'Executive MBA in Maritime Commerce',
+                desc: '專為航運、港務與國際貿易中高階主管設計，深化決策視野並鏈結頂尖產業人脈。',
+                tags: ['#高階管理', '#產學鏈結', '#全球佈局']
+            }
+        ];
+
+        const deptGrid = document.getElementById('deptGrid');
+
+        function renderDepartments(filter = 'all') {
+            const list = filter === 'all' ? departments : departments.filter(d => d.type === filter);
+            deptGrid.innerHTML = list.map(d => `
+                <article class="bento-light bg-white rounded-3xl p-7 border border-slate-200/80 flex flex-col h-full group cursor-pointer">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-display text-3xl font-bold text-slate-200 group-hover:text-blue-600 transition-colors">${d.num}</span>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${d.badge}</span>
+                    </div>
+                    <h3 class="text-xl font-black text-midnight-900 mb-1">${d.name}</h3>
+                    <p class="font-display text-[11px] font-medium tracking-wider text-blue-600/80 uppercase mb-4">${d.en}</p>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">${d.desc}</p>
+                    <div class="flex flex-wrap gap-1.5 mb-6">
+                        ${d.tags.map(t => `<span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">${t}</span>`).join('')}
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-midnight-900 group-hover:text-blue-600 transition-colors">
+                        <span>探索系所</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        renderDepartments('all');
+
+        // 學制篩選事件
+        document.querySelectorAll('.dept-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.dept-btn').forEach(b => {
+                    b.className = 'dept-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-midnight-900 transition-all';
+                });
+                btn.className = 'dept-btn active px-5 py-2 rounded-full text-sm font-bold bg-midnight-900 text-white transition-all shadow-sm';
+                renderDepartments(btn.dataset.filter);
+            });
+        });
+
+        // 2. 最新消息極簡列表資料
+        const newsData = [
+            {
+                category: 'announcement',
+                tag: '學院公告',
+                pillClass: 'bg-electric/15 text-electric border border-electric/30',
+                date: '2026.12.18',
+                title: '115 學年度海洋商務學院碩士班暨 EMBA 專班招生簡章正式公告',
+                summary: '歡迎對智慧航運、供應鏈管理與永續海洋產業具熱忱之優秀學子與業界主管踴躍報考。'
+            },
+            {
+                category: 'event',
+                tag: '演講活動',
+                pillClass: 'bg-tealGlow/15 text-tealGlow border border-tealGlow/30',
+                date: '2026.12.12',
+                title: '【國際論壇】淨零碳排下的全球綠色航運與智慧港灣轉型趨勢',
+                summary: '邀請指標航商與國際學者共同剖析 IMO 減碳新規範對亞太航運產業鏈的挑戰與機會。'
+            },
+            {
+                category: 'honor',
+                tag: '獲獎榮譽',
+                pillClass: 'bg-champagne/15 text-champagne border border-champagne/30',
+                date: '2026.12.05',
+                title: '賀！本院供應鏈管理系師生團隊榮獲全國物流與供應鏈創新競賽金獎',
+                summary: '以「AI 預測模型優化冷鏈貨櫃調度」專題脫穎而出，展現本院跨域整合與實務創新能量。'
+            },
+            {
+                category: 'announcement',
+                tag: '學院公告',
+                pillClass: 'bg-electric/15 text-electric border border-electric/30',
+                date: '2026.11.28',
+                title: '2027 春季班國際姊妹校交換學生申請錄取名單公告',
+                summary: '共錄取 18 位同學前往日本、荷蘭、韓國及新加坡等知名海洋商務學府進行一學期交換學習。'
+            }
+        ];
+
+        const newsList = document.getElementById('newsList');
+
+        function renderNews(cat = 'all') {
+            const list = cat === 'all' ? newsData : newsData.filter(n => n.category === cat);
+            newsList.innerHTML = list.map(n => `
+                <article class="group py-7 sm:py-8 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-2xl hover:bg-white/[0.035] transition-colors cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
+                    <div class="lg:col-span-3 flex items-center gap-3">
+                        <span class="font-display text-sm text-slate-400">${n.date}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${n.pillClass}">${n.tag}</span>
+                    </div>
+                    <div class="lg:col-span-8">
+                        <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-electric transition-colors mb-1.5 leading-snug">
+                            ${n.title}
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">${n.summary}</p>
+                    </div>
+                    <div class="lg:col-span-1 flex lg:justify-end">
+                        <span class="w-10 h-10 rounded-full border border-white/15 group-hover:border-electric group-hover:bg-electric group-hover:text-midnight-950 text-white flex items-center justify-center transition-all">
+                            <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-0.5 transition-transform"></i>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        renderNews('all');
+
+        // 消息分類篩選事件
+        document.querySelectorAll('.news-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.news-btn').forEach(b => {
+                    b.className = 'news-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-slate-300 border border-white/10 hover:border-electric/50 transition-all';
+                });
+                btn.className = 'news-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-electric text-midnight-950 transition-all';
+                renderNews(btn.dataset.category);
+            });
+        });
+
+        // 3. 手機版全螢幕選單開關
+        const overlayMenu = document.getElementById('mobileOverlayMenu');
+        document.getElementById('mobileMenuOpen').addEventListener('click', () => {
+            overlayMenu.classList.remove('hidden');
+            overlayMenu.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        });
+        function closeMobileMenu() {
+            overlayMenu.classList.add('hidden');
+            overlayMenu.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('mobileMenuClose').addEventListener('click', closeMobileMenu);
+        document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', closeMobileMenu));
+
+        // 4. 語言切換 Toast 提示
+        const toast = document.getElementById('toast');
+        let timer;
+        function showToast() {
+            toast.classList.remove('hidden');
+            clearTimeout(timer);
+            timer = setTimeout(() => toast.classList.add('hidden'), 2400);
+        }
+        document.getElementById('langBtnDesktop').addEventListener('click', showToast);
+        document.getElementById('langBtnMobile').addEventListener('click', showToast);
+    </script>
+</body>
+</html>
